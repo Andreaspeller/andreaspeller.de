@@ -49,6 +49,10 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .choice b{display:block;font-family:Anton,"PingFang SC",sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
 .choice small{opacity:.75;font-size:14px}
 .gback{margin-top:22px;background:none;border:0;color:var(--on);opacity:.7;text-decoration:underline;min-height:44px}
+.glinks{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.gbox .glinks p{margin:0 0 12px;font-size:15px}
+.gbox .lb{width:max-content;max-width:100%;margin:0 auto;text-align:left}
+.glegal{margin-top:18px;font-size:15px}.glegal a{color:var(--on);font-weight:700;padding:10px 6px;display:inline-block}
 </style>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="gbox">
@@ -70,6 +74,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}
       </div>
       <button class="gback" id="gBack" data-t="back"></button>
     </div>
+    <div class="glinks"><p>Alle Kanäle · All channels · 所有账号</p><div class="lb" data-links></div></div>
+    <div class="glegal"><a href="#impressum" data-legal>Impressum</a> · <a href="#datenschutz" data-legal>Datenschutz</a></div>
   </div>
 </div>
 
@@ -86,10 +92,25 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 <nav aria-label="Hauptnavigation"><div class="wrap">
   <a class="brand" href="#top">PEL<span>L</span>I</a>
   <div class="links">
-    <a href="#reach" data-t="nReach"></a><a href="#highlights" data-t="nHigh"></a><a href="#videos" data-t="nVid"></a><a href="#brands" data-t="nBrand"></a><a href="#contact" data-t="nContact"></a>
+    <a href="#reach" data-t="nReach"></a><a href="#highlights" data-t="nHigh"></a><a href="#videos" data-t="nVid"></a><a href="#brands" data-t="nBrand"></a><a href="#contact" data-t="nContact"></a><a href="#impressum">Impressum</a>
   </div>
   <div class="prefs"><button class="pill" id="chg" aria-label="Sprache / Interesse ändern"></button></div>
 </div></nav>
+
+<style>
+.lbar{background:var(--pitch);color:var(--on);border-bottom:1px solid rgba(255,255,255,.12)}
+.lbar .wrap{display:grid;gap:12px;padding:18px max(5vw,16px)}
+.lbar b{font-size:14px;opacity:.8;margin-right:4px}
+.lb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center}
+.lrow{display:contents}
+.lp{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--on)}
+.lp img{width:32px;height:32px;object-fit:contain}
+.la{display:flex;gap:8px;flex-wrap:wrap}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:var(--on);text-decoration:none;font-weight:700;font-size:14px;transition:border-color .2s,background .2s}
+.lk:hover,.lk:focus-visible{border-color:var(--acc);background:rgba(255,90,31,.12)}
+.acc .pf img{width:26px;height:26px;object-fit:contain}
+</style>
+<div class="lbar"><div class="wrap"><b data-t="lbT"></b><div class="lb" data-links></div></div></div>
 
 <style>
 .hero{background:var(--pitch);color:var(--on);position:relative;overflow:hidden}
@@ -247,7 +268,11 @@ a.acc:hover{transform:translateY(-3px);border-color:var(--acc)}
 .blank{background:color-mix(in srgb,var(--acc) 22%,transparent);padding:0 6px;border-radius:4px}
 .legal .warn{border-left:4px solid var(--acc);padding:12px 16px;background:var(--card);font-size:14px}
 footer{background:#0b0d0c;color:#c9cdca;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+footer .imp{font-family:Anton,sans-serif;font-size:clamp(30px,4vw,44px);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+footer .imp:hover{color:var(--acc)}
+footer .fl{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+body:has(#ck:not([hidden])){padding-bottom:260px}
 footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
 </style>
 <section class="band" id="impressum"><div class="wrap legal">
@@ -262,13 +287,15 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
   <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
   <p>Andreas Peller, Anschrift wie oben</p>
   <h3>Geltungsbereich</h3>
-  <p>Dieses Impressum gilt auch für meine Social-Media-Profile: Instagram (@derpelli, @officialpelli), TikTok (@derpelli, @officialpelli), Facebook (Pelli), YouTube (Pelli_gk1) sowie Douyin und Xiaohongshu (Pelli).</p>
+  <p>Dieses Impressum gilt auch für meine Social-Media-Profile: Instagram (@pelli_gk, @officialpelli), TikTok (@pelli_gk, @officialpelli), Facebook (Pelli), YouTube (Pelli_gk1) sowie Douyin und Xiaohongshu (Pelli).</p>
   <h3>Verbraucherstreitbeilegung</h3>
   <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h3>Haftung für Inhalte und Links</h3>
   <p>Ich erstelle die Inhalte dieser Seite mit Sorgfalt, übernehme aber keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Für Inhalte externer Seiten, auf die ich verlinke, sind ausschließlich deren Betreiber verantwortlich. Werden mir Rechtsverstöße bekannt, entferne ich die betreffenden Inhalte oder Links umgehend.</p>
   <h3>Urheberrecht</h3>
   <p>Fotos, Videos und Texte auf dieser Seite unterliegen dem deutschen Urheberrecht. Vervielfältigung oder Verwendung außerhalb der Grenzen des Urheberrechts nur mit meiner schriftlichen Zustimmung. Genannte Marken gehören ihren jeweiligen Inhabern.</p>
+  <h3 id="bildnachweis">Bildnachweis Logos</h3>
+  <p>Instagram und Facebook sind Marken der Meta Platforms, Inc., TikTok ist eine Marke der ByteDance Ltd., YouTube ist eine Marke der Google LLC. Die Logos werden nur verwendet, um auf meine Profile auf diesen Plattformen zu verlinken. Grafikvorlagen: Wikimedia Commons, gemeinfrei – <a href="https://commons.wikimedia.org/wiki/File:Instagram_logo_2016.svg" target="_blank" rel="noopener">Instagram logo 2016.svg</a>, <a href="https://commons.wikimedia.org/wiki/File:TikTok_logo.svg" target="_blank" rel="noopener">TikTok logo.svg</a> (Symbol daraus), <a href="https://commons.wikimedia.org/wiki/File:2021_Facebook_icon.svg" target="_blank" rel="noopener">2021 Facebook icon.svg</a>, <a href="https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2017).svg" target="_blank" rel="noopener">YouTube full-color icon (2017).svg</a>.</p>
 </div></section>
 
 <section class="band" id="datenschutz" style="padding-top:0"><div class="wrap legal">
@@ -288,7 +315,7 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
   <h3>7. Kontakt per E-Mail</h3>
   <p>Wenn du mir schreibst, verarbeite ich deine Angaben, um deine Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Mein E-Mail-Postfach wird von Google (Google Cloud EMEA Ltd., Dublin, Irland) als Auftragsverarbeiter betrieben. Die Daten werden gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
   <h3>8. Social-Media-Profile</h3>
-  <p>Für meine Profile auf Instagram und Facebook bin ich gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); für TikTok, YouTube, Douyin und Xiaohongshu gelten zusätzlich die Datenschutzhinweise der jeweiligen Plattform.</p>
+  <p>Für meine Profile auf Instagram und Facebook bin ich gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); für TikTok, YouTube, Douyin und Xiaohongshu gelten zusätzlich die Datenschutzhinweise der jeweiligen Plattform. Die Links zu meinen Profilen auf dieser Seite sind einfache Links: Erst wenn du einen anklickst, wirst du zur jeweiligen Plattform weitergeleitet und es gelten deren Datenschutzbestimmungen. Vorher werden keine Daten an die Plattformen übertragen.</p>
   <h3>9. Deine Rechte</h3>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Widerruf erteilter Einwilligungen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
   <p class="note">Stand: Dezember 2026</p>
@@ -303,13 +330,15 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
 </style>
 <div id="ck" role="dialog" aria-labelledby="ckT" hidden>
   <h3 id="ckT" data-t="ckT"></h3>
-  <p><span data-t="ckP"></span> <a href="#datenschutz" data-t="privacy"></a></p>
+  <p><span data-t="ckP"></span> <a href="#datenschutz" data-t="privacy"></a> · <a href="#impressum">Impressum</a></p>
   <div class="row"><button class="btn" id="ckNo" data-t="ckNo"></button><button class="btn fill" id="ckYes" data-t="ckYes"></button></div>
 </div>
 
-<footer class="band" style="padding-block:28px"><div class="wrap">
+<footer class="band" style="padding-block:36px"><div class="wrap">
+  <a href="#impressum" class="imp">Impressum</a>
+  <span class="fl"><a href="#datenschutz" data-t="privacy"></a><a href="#contact" data-t="nContact"></a><a href="#" id="ckOpen" data-t="ckSet"></a></span>
   <span>© 2026 Andreas Peller · Pelli</span>
-  <span style="display:flex;gap:20px"><a href="#impressum">Impressum</a><a href="#datenschutz" data-t="privacy"></a><a href="#contact" data-t="nContact"></a><a href="#" id="ckOpen" data-t="ckSet"></a></span>
+  <span style="font-size:13px;color:#9aa19c">Logos: Marken der jeweiligen Inhaber · <a href="#bildnachweis" style="padding:0;color:inherit;text-decoration:underline">Bildnachweis</a></span>
 </div></footer>
 
 <script>
@@ -319,13 +348,13 @@ let STAMP = '2026-12-21';
 const LIVE_ENDPOINT = '';
 let VIEWS30 = {n:2415702, from:'2026-11-22', to:'2026-12-21'}; // Aufrufe IG + TikTok, letzte 30 Tage (0 = ausblenden) // z. B. '/api/followers.json' sobald der Server-Counter läuft
 const ACC = [
-  {id:'tt-de', p:'TikTok', h:'@derpelli', n:25900, url:'https://www.tiktok.com/@derpelli', mk:'de', topic:'fb', c:'#111'},
-  {id:'ig-de', p:'Instagram', h:'@derpelli', n:11245, url:'https://www.instagram.com/derpelli/', mk:'de', topic:'fb', c:'#d62976'},
+  {id:'tt-de', p:'TikTok', h:'@pelli_gk', n:25900, url:'https://www.tiktok.com/@pelli_gk', mk:'de', topic:'fb', c:'#111'},
+  {id:'ig-de', p:'Instagram', h:'@pelli_gk', n:11245, url:'https://www.instagram.com/pelli_gk/', mk:'de', topic:'fb', c:'#d62976'},
   {id:'ig-en', p:'Instagram', h:'@officialpelli', n:1088, url:'https://www.instagram.com/officialpelli/', mk:'int', topic:'fb', c:'#d62976'},
   {id:'tt-en', p:'TikTok', h:'@officialpelli', n:1842, url:'https://www.tiktok.com/@officialpelli', mk:'int', topic:'fb', c:'#111'},
   {id:'fb', p:'Facebook', h:'Pelli', n:16890, url:'https://www.facebook.com/p/Pelli-61590886612871/', mk:'int', topic:'fb', c:'#1877f2'},
   {id:'yt', p:'YouTube', h:'@Pelli_gk1', n:2500, url:'https://www.youtube.com/@Pelli_gk1', mk:'int', topic:'fb', c:'#ff0000'},
-  {id:'cn', p:'Douyin · 小红书', h:'Pelli', n:18000, url:'', mk:'cn', topic:'fb', c:'#fe2c55', est:1},
+  {id:'cn', p:'Douyin · 小红书', h:'Pelli', n:23000, url:'', mk:'cn', topic:'fb', c:'#fe2c55', est:1},
   {id:'f1', p:'Formel 1', h:'', n:0, url:'', mk:'f1', topic:'f1', c:'#e10600', soon:1}
 ];
 const VIDS = [
@@ -336,15 +365,17 @@ const VIDS = [
   {pf:'Garmin', soon:1, key:'v5'}
 ];
 
+const LOGO = {Instagram:'instagram.svg', TikTok:'tiktok.svg', Facebook:'facebook.svg', YouTube:'youtube.svg'};
+
 /* ---------- Texte ---------- */
 const T = {
 de:{gQ:'Was interessiert dich?',iFb:'Fußball',iFbS:'Torwart-Content, Challenges, Highlights',iF1:'Formel 1',iF1S:'News, Analysen, Talking Heads',iBoth:'Beides',iBothS:'Alles von Pelli',back:'← Sprache ändern',
- nReach:'Reichweite',nHigh:'Highlights',nVid:'Videos',nBrand:'Für Marken',nContact:'Kontakt',
+ nReach:'Reichweite',nHigh:'Highlights',nVid:'Videos',nBrand:'Für Marken',nContact:'Kontakt',lbT:'Alle meine Kanäle',
  hKick:'Torwart · Content Creator · DE / EN / 中文',hLead:'Landesliga-Keeper aus Bayern mit Fußball-Content für Deutschland, die internationale Bühne und China. Matchday-Highlights, Live-Goalkeeper-Rating, Challenges – und bald Formel 1.',hCta:'Zusammenarbeiten',hCta2:'Videos ansehen',
  tTotal:'Follower gesamt',tViews:'Aufrufe in 30 Tagen',rViews:'Aufrufe letzte 30 Tage (Instagram + TikTok)',tCh:'Kanäle',tLang:'Sprachen',photoSoon:'Foto folgt',
  rTitle:'Reichweite',rAll:'Alle Kanäle gesamt',rSel:'In deiner Auswahl',grpDe:'Deutschland',grpInt:'International',grpCn:'China',grpF1:'Formel 1',
  sub:{fb:'Deine Auswahl: Fußball',f1:'Deine Auswahl: Formel 1',both:'Deine Auswahl: Fußball & Formel 1'},
- live:'Live',asof:'Stand',est:'ca., Stand Nov. 2026',soon:'Kanal in Vorbereitung',f1soon:'Eigener F1-Kanal startet bald: News, Analysen und emotionale Storys.',open:'Profil öffnen',
+ live:'Live',asof:'Stand',est:'ca., Stand Dez. 2026',soon:'Kanal in Vorbereitung',f1soon:'Eigener F1-Kanal startet bald: News, Analysen und emotionale Storys.',open:'Profil öffnen',
  rNote:'Zahlen werden automatisch aktualisiert, sobald die Live-Anbindung aktiv ist.',
  hlTitle:'Karriere-Highlights',
  hl:[['2026','Coca-Cola × Bundesliga','Teil des Launch-Events von Coca-Cola und der Bundesliga.'],['2026','Garmin × Lennart Karl','Videodreh mit Garmin und Lennart Karl. Das Video erscheint in Kürze.'],['2026 – 2027','KEEPERsport Brand Ambassador','Langfristige Kooperation mit einem der größten Torwart-Shops Europas.']],
@@ -354,12 +385,12 @@ de:{gQ:'Was interessiert dich?',iFb:'Fußball',iFbS:'Torwart-Content, Challenges
  fmt:[['01','Matchday-Highlights','Eigene Spiele aus der Landesliga, mit Live-Goalkeeper-Rating.'],['02','Challenges & Tutorials','Mitmach-Formate wie „Erkennst du den Spieler?“.'],['03','Day in My Life','Training, Spieltag, Alltag eines Semi-Pro-Keepers.'],['04','China-Reichweite','Englischer Content mit chinesischen Untertiteln auf Douyin & Xiaohongshu.'],['05','Formel 1','Talking-Head-Analysen und News – in Vorbereitung.']],
  gal:'Foto folgt',cTitle:"Let's work",cLead:'Kooperationen, Events, Produktionen – schreib mir einfach.',copy:'E-Mail kopieren',mlFb:'Fußball & allgemein',mlF1:'Formel 1',copied:'Kopiert ✓',chg:'DE · ',privacy:'Datenschutz',legalLang:'Rechtstexte nur auf Deutsch.',ckT:'Cookies & externe Inhalte',ckP:'Diese Seite nutzt nur technisch notwendige Speicherung (deine Sprachauswahl). Wenn du zustimmst, werden Videos von Instagram und TikTok direkt geladen – dabei können diese Anbieter Cookies setzen und Daten, auch in Drittländer, übertragen. Du kannst deine Wahl jederzeit ändern.',ckNo:'Nur notwendige',ckYes:'Alle akzeptieren',ckSet:'Cookie-Einstellungen'},
 en:{gQ:'What are you into?',iFb:'Football',iFbS:'Goalkeeper content, challenges, highlights',iF1:'Formula 1',iF1S:'News, analysis, talking heads',iBoth:'Both',iBothS:'Everything Pelli',back:'← Change language',
- nReach:'Reach',nHigh:'Highlights',nVid:'Videos',nBrand:'For brands',nContact:'Contact',
+ nReach:'Reach',nHigh:'Highlights',nVid:'Videos',nBrand:'For brands',nContact:'Contact',lbT:'All my channels',
  hKick:'Goalkeeper · Content creator · DE / EN / 中文',hLead:'Semi-pro keeper from Bavaria, making football content for Germany, the world and China. Matchday highlights, live goalkeeper ratings, challenges – and Formula 1 coming soon.',hCta:'Work with me',hCta2:'Watch videos',
  tTotal:'Total followers',tViews:'Views in 30 days',rViews:'Views, last 30 days (Instagram + TikTok)',tCh:'Channels',tLang:'Languages',photoSoon:'Photo coming',
  rTitle:'Reach',rAll:'All channels',rSel:'In your selection',grpDe:'Germany',grpInt:'International',grpCn:'China',grpF1:'Formula 1',
  sub:{fb:'Your pick: Football',f1:'Your pick: Formula 1',both:'Your pick: Football & Formula 1'},
- live:'Live',asof:'As of',est:'approx., Nov 2026',soon:'Channel coming soon',f1soon:'A dedicated F1 channel is on the way: news, analysis and emotional stories.',open:'Open profile',
+ live:'Live',asof:'As of',est:'approx., Dec 2026',soon:'Channel coming soon',f1soon:'A dedicated F1 channel is on the way: news, analysis and emotional stories.',open:'Open profile',
  rNote:'Numbers update automatically once the live connection is active.',
  hlTitle:'Career highlights',
  hl:[['2026','Coca-Cola × Bundesliga','Part of the Coca-Cola and Bundesliga launch event.'],['2026','Garmin × Lennart Karl','Video shoot with Garmin and Lennart Karl. Release coming soon.'],['2026 – 2027','KEEPERsport Brand Ambassador','Long-term partnership with one of Europe’s biggest goalkeeper stores.']],
@@ -369,12 +400,12 @@ en:{gQ:'What are you into?',iFb:'Football',iFbS:'Goalkeeper content, challenges,
  fmt:[['01','Matchday highlights','My own league matches, with a live goalkeeper rating.'],['02','Challenges & tutorials','Interactive formats like “Guess the player”.'],['03','Day in my life','Training, matchday and life as a semi-pro keeper.'],['04','Reach in China','English content with Chinese subtitles on Douyin & Xiaohongshu.'],['05','Formula 1','Talking-head analysis and news – in the works.']],
  gal:'Photo coming',cTitle:"Let's work",cLead:'Partnerships, events, productions – just drop me a line.',copy:'Copy email',mlFb:'Football & general',mlF1:'Formula 1',copied:'Copied ✓',chg:'EN · ',privacy:'Privacy',legalLang:'Legal notice available in German only.',ckT:'Cookies & external content',ckP:'This site only uses strictly necessary storage (your language choice). If you agree, videos from Instagram and TikTok load directly – these providers may set cookies and transfer data, including to countries outside the EU. You can change your choice at any time.',ckNo:'Necessary only',ckYes:'Accept all',ckSet:'Cookie settings'},
 zh:{back:'← 更换语言',
- nReach:'粉丝数据',nHigh:'亮点',nVid:'视频',nBrand:'品牌合作',nContact:'联系',
+ nReach:'粉丝数据',nHigh:'亮点',nVid:'视频',nBrand:'品牌合作',nContact:'联系',lbT:'我的所有账号',
  hKick:'守门员 · 内容创作者 · DE / EN / 中文',hLead:'来自德国巴伐利亚的半职业守门员，为德国、国际和中国观众制作足球内容：比赛集锦、实时守门员评分和足球挑战。',hCta:'合作联系',hCta2:'观看视频',
  tTotal:'总粉丝数',tViews:'30天播放量',rViews:'近30天播放量（Instagram + TikTok）',tCh:'平台账号',tLang:'种语言',photoSoon:'照片即将上传',
  rTitle:'粉丝数据',rAll:'全部平台合计',rSel:'当前显示',grpDe:'德国',grpInt:'国际',grpCn:'中国',grpF1:'F1',
  sub:{fb:'足球内容'},
- live:'实时',asof:'数据日期',est:'约数，2026年11月',soon:'即将上线',f1soon:'',open:'打开主页',
+ live:'实时',asof:'数据日期',est:'约数，2026年12月',soon:'即将上线',f1soon:'',open:'打开主页',
  rNote:'接入实时数据后，数字将自动更新。',
  hlTitle:'职业亮点',
  hl:[['2026','可口可乐 × 德甲','参加可口可乐与德甲联赛的发布活动。'],['2026','佳明 × Lennart Karl','与佳明（Garmin）及德国球员 Lennart Karl 合作拍摄，视频即将发布。'],['2026 – 2027','KEEPERsport 品牌大使','与欧洲最大的守门员装备商店之一长期合作。']],
@@ -413,6 +444,9 @@ function render(){
   const L=st.lang;
   document.documentElement.lang=L==='zh'?'zh-CN':L;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  const LORD=['Instagram','TikTok','Facebook','YouTube'];
+  const lh=LORD.map(p=>{const l=ACC.filter(a=>a.p===p&&a.url);if(!l.length)return'';return `<div class="lrow"><span class="lp"><img src="${LOGO[p]}" alt="" width="32" height="32">${esc(p)}</span><span class="la">${l.map(a=>`<a class="lk" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(p+' '+a.h)}">${esc(a.h)}</a>`).join('')}</span></div>`}).join('');
+  document.querySelectorAll('[data-links]').forEach(el=>{el.innerHTML=lh});
   $('#chg').textContent=t('chg')+(L==='zh'?'足球':({fb:t('iFb'),f1:t('iF1'),both:t('iBoth')})[st.int]||'');
   $('#rSub').textContent=L==='zh'?t('sub').fb:t('sub')[st.int]||'';
   const real=ACC.filter(a=>!a.soon), total=real.reduce((s,a)=>s+a.n,0);
@@ -432,7 +466,7 @@ function render(){
       if(a.soon){html+=`<div class="acc soon"><span class="pf"><i style="background:${a.c}">F1</i>${esc(t('grpF1'))}</span><span class="h">${esc(t('soon'))}</span><span class="tag">${esc(t('f1soon'))}</span></div>`;continue}
       sel+=a.n;
       const tag=a.est?t('est'):'';
-      const inner=`<span class="pf"><i style="background:${a.c}">${esc(a.p[0])}</i>${esc(a.p)}</span><span class="big" data-id="${a.id}">0</span><span class="h">${esc(a.h)}</span>${tag?`<span class="tag">${esc(tag)}</span>`:''}`;
+      const inner=`<span class="pf">${LOGO[a.p]?`<img src="${LOGO[a.p]}" alt="" width="26" height="26">`:`<i style="background:${a.c}">${esc(a.p[0])}</i>`}${esc(a.p)}</span><span class="big" data-id="${a.id}">0</span><span class="h">${esc(a.h)}</span>${tag?`<span class="tag">${esc(tag)}</span>`:''}`;
       html+=a.url&&L!=='zh'?`<a class="acc" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.p+' '+a.h+' – '+t('open'))}">${inner}</a>`:`<div class="acc">${inner}</div>`;
     }
   }
@@ -476,7 +510,8 @@ $('#ckOpen').addEventListener('click',e=>{e.preventDefault();ck.hidden=false;$('
 const gate=$('#gate');
 function openGate(step){gate.hidden=false;$('#step1').hidden=step!==1;$('#step2').hidden=step!==2;render();(gate.querySelector(step===1?'#step1 .choice':'#step2 .choice')||gate).focus()}
 gate.addEventListener('click',e=>{
-  const l=e.target.closest('[data-lang]'),i=e.target.closest('[data-int]');
+  const l=e.target.closest('[data-lang]'),i=e.target.closest('[data-int]'),lg=e.target.closest('[data-legal]');
+  if(lg){if(!st.lang){st.lang='de';st.int='fb'}gate.hidden=true;render();askConsent();return}
   if(l){st.lang=l.dataset.lang;if(st.lang==='zh'){st.int='fb';save();gate.hidden=true;render();askConsent()}else openGate(2)}
   if(i){st.int=i.dataset.int;save();gate.hidden=true;render();$('#reach').scrollIntoView();askConsent()}
   if(e.target.id==='gBack')openGate(1);
