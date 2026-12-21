@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelli – Andy Peller</title>
+<meta name="description" content="Andy „Pelli“ Peller – Torwart & Content Creator. Fußball- und F1-Content auf Deutsch, Englisch und Chinesisch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f3b2b'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23ff5a1f' font-family='Impact,sans-serif'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Archivo;src:url(archivo-700.woff2) format("woff2");font-weight:700;font-display:swap}
+</style>
+<style>
+/* VOICE: selbstbewusst, sportlich, laut wie ein Stadion-Banner – aber sauber für Marken lesbar
+   IDEA: das Tor – Pfosten, Latte und Netz rahmen alles, die Zahlen sind die „Paraden“
+   PICTURE: großes Tor mit Netz im Hero, darin das Porträt; Zähler als Anzeigetafel
+   COLOUR and TYPE: Kreideweiß, Rasengrün-Schwarz, Torwart-Orange; Anton (Banner) + Archivo
+   LAYOUT: volle Bänder, Hero als Poster, Kanäle als Anzeigetafel-Raster, Rechtliches unten */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0a120e);--ink:light-dark(#121412,#efede7);--mute:light-dark(#5d625e,#a4aba6);--pitch:light-dark(#0f3b2b,#10392a);--card:light-dark(#fff,#111c17);--line:light-dark(#dcd8cf,#24332b);--acc:#ff5a1f;--on:#f5f3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anton,"PingFang SC","Microsoft YaHei",Impact,sans-serif;font-weight:400;line-height:1.05;text-transform:uppercase;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font-weight:700;text-decoration:none}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:#111}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--pitch);color:var(--on);display:grid;place-items:center;padding:24px;overflow:auto}
+#gate[hidden]{display:none}
+.gbox{width:min(760px,100%);text-align:center}
+.gbox .logo{font-family:Anton,sans-serif;font-size:clamp(64px,14vw,140px);line-height:.9;letter-spacing:.01em}
+.gbox .logo span{color:var(--acc)}
+.gbox p{font-size:17px;opacity:.85;margin:14px 0 28px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.choice{min-height:96px;border:2px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.04);color:var(--on);padding:16px;text-align:left;transition:border-color .2s,background .2s}
+.choice:hover,.choice:focus-visible{border-color:var(--acc);background:rgba(255,90,31,.12)}
+.choice b{display:block;font-family:Anton,"PingFang SC",sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
+.choice small{opacity:.75;font-size:14px}
+.gback{margin-top:22px;background:none;border:0;color:var(--on);opacity:.7;text-decoration:underline;min-height:44px}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="gbox">
+    <div class="logo" aria-hidden="true">PEL<span>L</span>I</div>
+    <div id="step1">
+      <p id="gTitle">Sprache wählen · Choose your language · 选择语言</p>
+      <div class="choices">
+        <button class="choice" data-lang="de"><b>Deutsch</b><small>Fußball & Formel 1</small></button>
+        <button class="choice" data-lang="en"><b>English</b><small>Football & Formula 1</small></button>
+        <button class="choice" data-lang="zh"><b>中文</b><small>足球内容</small></button>
+      </div>
+    </div>
+    <div id="step2" hidden>
+      <p data-t="gQ"></p>
+      <div class="choices">
+        <button class="choice" data-int="fb"><b data-t="iFb"></b><small data-t="iFbS"></small></button>
+        <button class="choice" data-int="f1"><b data-t="iF1"></b><small data-t="iF1S"></small></button>
+        <button class="choice" data-int="both"><b data-t="iBoth"></b><small data-t="iBothS"></small></button>
+      </div>
+      <button class="gback" id="gBack" data-t="back"></button>
+    </div>
+  </div>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Anton,sans-serif;font-size:28px;text-decoration:none;letter-spacing:.02em}.brand span{color:var(--acc)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-right:auto}
+.links a{text-decoration:none;font-weight:500;padding:10px 0}.links a:hover{color:var(--acc)}
+.prefs{display:flex;gap:8px;align-items:center}
+.pill{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+@media(max-width:760px){.links{order:3;width:100%;gap:14px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}}
+</style>
+<nav aria-label="Hauptnavigation"><div class="wrap">
+  <a class="brand" href="#top">PEL<span>L</span>I</a>
+  <div class="links">
+    <a href="#reach" data-t="nReach"></a><a href="#highlights" data-t="nHigh"></a><a href="#videos" data-t="nVid"></a><a href="#brands" data-t="nBrand"></a><a href="#contact" data-t="nContact"></a>
+  </div>
+  <div class="prefs"><button class="pill" id="chg" aria-label="Sprache / Interesse ändern"></button></div>
+</div></nav>
+
+<style>
+.hero{background:var(--pitch);color:var(--on);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{font-weight:700;color:var(--acc);font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(56px,9vw,120px);line-height:.92}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch;opacity:.9;margin:20px 0 26px}
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.tally div{display:grid}.tally .big{font-size:clamp(36px,5vw,56px);color:var(--on)}.tally small{opacity:.75;font-size:14px}
+.goal{position:relative;aspect-ratio:4/5;max-height:620px;width:100%}
+.goal svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait{position:absolute;left:11%;right:11%;top:13%;bottom:0;border-radius:6px 6px 0 0;overflow:hidden;background:linear-gradient(160deg,#1c5a43,#0b2a1f);display:grid;place-items:end center}
+.portrait .ph{position:absolute;top:12px;left:12px;font-size:13px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:99px}
+.portrait .num{font-family:Anton,sans-serif;font-size:clamp(120px,22vw,260px);line-height:.8;color:rgba(255,255,255,.08);position:absolute;top:18%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.goal{max-width:440px;margin:0 auto}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <p class="kicker" data-t="hKick"></p>
+    <h1>Andy <em>„Pelli“</em> Peller</h1>
+    <p class="lead" data-t="hLead"></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn fill" href="#contact" data-t="hCta"></a><a class="btn" href="#videos" data-t="hCta2"></a>
+    </div>
+    <div class="tally">
+      <div><span class="big" id="tTotal">0</span><small data-t="tTotal"></small></div>
+      <div><span class="big" id="tCh">0</span><small data-t="tCh"></small></div>
+      <div id="tV" hidden><span class="big" id="tViews">0</span><small data-t="tViews"></small></div>
+      <div><span class="big">3</span><small data-t="tLang"></small></div>
+    </div>
+  </div>
+  <div class="goal" aria-hidden="true">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="none">
+      <defs><pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="rgba(255,255,255,.22)" stroke-width="1.2" fill="none"/></pattern></defs>
+      <rect x="22" y="40" width="356" height="460" fill="url(#net)"/>
+      <rect x="10" y="30" width="18" height="470" fill="#f5f3ee"/><rect x="372" y="30" width="18" height="470" fill="#f5f3ee"/>
+      <rect x="10" y="30" width="380" height="18" fill="#f5f3ee"/>
+      <rect x="28" y="48" width="4" height="452" fill="rgba(0,0,0,.25)"/><rect x="28" y="48" width="344" height="4" fill="rgba(0,0,0,.25)"/>
+    </svg>
+    <div class="portrait"><span class="ph" data-t="photoSoon"></span><span class="num">1</span>
+      <svg viewBox="0 0 200 220" width="70%" style="position:relative"><path d="M100 18a34 34 0 1 1 0 68a34 34 0 1 1 0-68ZM34 220c4-62 30-104 66-104s62 42 66 104Z" fill="rgba(255,255,255,.14)"/><path d="M18 120c10-16 26-18 34-8l8 34-26 8ZM182 120c-10-16-26-18-34-8l-8 34 26 8Z" fill="#ff5a1f"/></svg>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.reach{background:var(--bg)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}.dot.live{background:#22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.total{background:#121412;color:var(--on);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;border:3px solid var(--acc)}
+.total .big{font-size:clamp(56px,8vw,96px);color:var(--acc)}
+.grp{font-weight:700;font-size:15px;margin:6px 0 10px;grid-column:1/-1;color:var(--mute)}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-content:start}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:4px;text-decoration:none;transition:transform .2s,border-color .2s}
+a.acc:hover{transform:translateY(-3px);border-color:var(--acc)}
+.acc .pf{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.acc .pf i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font:700 12px Archivo,sans-serif;font-style:normal}
+.acc .big{font-size:40px}.acc .h{font-weight:700}
+.acc .tag{font-size:12px;color:var(--mute)}
+.acc.soon{border-style:dashed;background:transparent}
+@media(max-width:820px){.board{grid-template-columns:1fr}.total{min-height:0}}
+</style>
+<section class="band reach" id="reach"><div class="wrap">
+  <div class="rhead">
+    <div><h2 data-t="rTitle"></h2><p style="margin:8px 0 0;color:var(--mute)" id="rSub"></p></div>
+    <span class="status"><span class="dot" id="dot"></span><span id="stamp"></span></span>
+  </div>
+  <div class="board">
+    <div class="total">
+      <div><div style="font-weight:700" data-t="rAll"></div><div class="big" id="cTotal">0</div></div>
+      <div id="rV" hidden><div style="font-weight:700" data-t="rViews"></div><div class="big" style="font-size:44px;color:var(--on)" id="cViews">0</div><div class="note" style="color:#c9cdca" id="vRange"></div></div>
+      <div><div style="font-weight:700" data-t="rSel"></div><div class="big" style="font-size:44px;color:var(--on)" id="cSel">0</div></div>
+    </div>
+    <div class="accs" id="accs"></div>
+  </div>
+  <p class="note" id="rNote"></p>
+</div></section>
+
+<style>
+.hl{background:var(--pitch);color:var(--on)}
+.hls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.hlc{border-top:4px solid var(--acc);background:rgba(255,255,255,.05);padding:24px;border-radius:0 0 14px 14px}
+.hlc .yr{font-size:14px;opacity:.7}.hlc h3{font-size:30px;margin:8px 0 10px}.hlc p{margin:0;opacity:.88}
+</style>
+<section class="band hl" id="highlights"><div class="wrap">
+  <h2 data-t="hlTitle"></h2>
+  <div class="hls" id="hls"></div>
+</div></section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:28px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.vframe{aspect-ratio:9/14;background:linear-gradient(170deg,var(--pitch),#06150f);position:relative;display:grid;place-items:center;color:var(--on);text-align:center;padding:16px}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{width:72px;height:72px;border-radius:50%;background:var(--acc);border:0;display:grid;place-items:center;margin:0 auto 12px}
+.vframe small{font-size:13px;opacity:.8;max-width:26ch;display:block}
+.vmeta{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.vmeta a{font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;padding:8px 0}
+.vid.soon .vframe{background:repeating-linear-gradient(135deg,#1a2a22 0 14px,#13211b 14px 28px)}
+</style>
+<section class="band" id="videos"><div class="wrap">
+  <h2 data-t="vTitle"></h2>
+  <p style="color:var(--mute);max-width:60ch" data-t="vSub"></p>
+  <div class="vids" id="vids"></div>
+  <p class="note" id="vNote"></p>
+</div></section>
+
+<style>
+.brands{background:var(--card);border-block:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.fmt{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.fmt li{display:grid;grid-template-columns:3.2em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fmt li b{display:block;font-size:18px}.fmt li span{color:var(--mute)}
+.fmt .ic{font-family:Anton,sans-serif;font-size:30px;color:var(--acc);line-height:1}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.gal div{aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 12px);display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:8px}
+@media(max-width:820px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="band brands" id="brands"><div class="wrap bgrid">
+  <div>
+    <h2 data-t="bTitle"></h2>
+    <p style="font-size:18px" data-t="bLead"></p>
+    <div class="gal" id="gal"></div>
+  </div>
+  <ul class="fmt" id="fmt"></ul>
+</div></section>
+
+<style>
+.contact{background:var(--acc);color:#111;text-align:center}
+.contact h2{font-size:clamp(44px,8vw,96px)}
+.mail{display:inline-block;font-size:clamp(20px,3vw,32px);font-weight:700;margin:18px 0 22px;word-break:break-all}
+.contact .btn{border-color:#111}
+.mails{display:flex;justify-content:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;margin-top:18px}
+.mbox{display:grid;justify-items:center;gap:4px}.mbox[hidden]{display:none}
+.mlab{font-weight:700;font-size:15px}.mbox .mail{margin:0 0 10px}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 data-t="cTitle"></h2>
+  <p style="font-size:18px;max-width:52ch;margin:14px auto 0" data-t="cLead"></p>
+  <div class="mails">
+    <div class="mbox"><span class="mlab" id="mlFb"></span><a class="mail" href="mailto:pelli@andreaspeller.de">pelli@andreaspeller.de</a><button class="btn" data-copy="pelli@andreaspeller.de" data-t="copy"></button></div>
+    <div class="mbox" id="f1mail" hidden><span class="mlab" data-t="mlF1"></span><a class="mail" href="mailto:f1pelli@andreaspeller.de">f1pelli@andreaspeller.de</a><button class="btn" data-copy="f1pelli@andreaspeller.de" data-t="copy"></button></div>
+  </div>
+</div></section>
+
+<style>
+.legal{max-width:820px}
+.legal h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
+.legal h3{font-family:Archivo,sans-serif;text-transform:none;font-weight:700;font-size:18px;margin:26px 0 6px}
+.legal p,.legal li{color:var(--ink);margin:0 0 10px}
+.blank{background:color-mix(in srgb,var(--acc) 22%,transparent);padding:0 6px;border-radius:4px}
+.legal .warn{border-left:4px solid var(--acc);padding:12px 16px;background:var(--card);font-size:14px}
+footer{background:#0b0d0c;color:#c9cdca;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
+</style>
+<section class="band" id="impressum"><div class="wrap legal">
+  <h2>Impressum</h2>
+  <p class="note" data-t="legalLang"></p>
+  <p class="warn">Entwurf – offen ist nur noch der Hosting-Anbieter in der Datenschutzerklärung. Bitte vor dem Livegang prüfen lassen.</p>
+  <h3>Angaben gemäß § 5 DDG</h3>
+  <p>Andreas Peller<br>„Pelli“ – Content Creation & Social Media<br>Bäckerstr. 19<br>84577 Tüßling<br>Deutschland</p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: pelli@andreaspeller.de<br>Telefon: +49 159 01987959</p>
+  <h3>Umsatzsteuer</h3>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE461694921<br>Kleinunternehmer im Sinne von § 19 UStG.</p>
+  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+  <p>Andreas Peller, Anschrift wie oben</p>
+  <h3>Geltungsbereich</h3>
+  <p>Dieses Impressum gilt auch für meine Social-Media-Profile: Instagram (@derpelli, @officialpelli), TikTok (@derpelli, @officialpelli), Facebook (Pelli), YouTube (Pelli_gk1) sowie Douyin und Xiaohongshu (Pelli).</p>
+  <h3>Verbraucherstreitbeilegung</h3>
+  <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  <h3>Haftung für Inhalte und Links</h3>
+  <p>Ich erstelle die Inhalte dieser Seite mit Sorgfalt, übernehme aber keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Für Inhalte externer Seiten, auf die ich verlinke, sind ausschließlich deren Betreiber verantwortlich. Werden mir Rechtsverstöße bekannt, entferne ich die betreffenden Inhalte oder Links umgehend.</p>
+  <h3>Urheberrecht</h3>
+  <p>Fotos, Videos und Texte auf dieser Seite unterliegen dem deutschen Urheberrecht. Vervielfältigung oder Verwendung außerhalb der Grenzen des Urheberrechts nur mit meiner schriftlichen Zustimmung. Genannte Marken gehören ihren jeweiligen Inhabern.</p>
+</div></section>
+
+<section class="band" id="datenschutz" style="padding-top:0"><div class="wrap legal">
+  <h2>Datenschutz­erklärung</h2>
+  <h3>1. Verantwortlicher</h3>
+  <p>Andreas Peller, Anschrift siehe Impressum, E-Mail: pelli@andreaspeller.de</p>
+  <h3>2. Hosting und Server-Logfiles</h3>
+  <p>Diese Website wird bei <span class="blank">Name und Sitz des Hosters</span> gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser- und Systeminfos). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Die Logfiles werden nach <span class="blank">7</span> Tagen gelöscht. Mit dem Hoster besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</p>
+  <h3>3. Cookies, Einwilligung und kein Tracking</h3>
+  <p>Diese Seite setzt keine Tracking- oder Werbe-Cookies und nutzt keine Analyse-Tools. Deine Sprach- und Interessenauswahl wird nur lokal in deinem Browser gespeichert (localStorage), damit du sie nicht bei jedem Besuch neu treffen musst. Das ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst den Eintrag jederzeit in deinem Browser löschen. Beim ersten Besuch fragt dich ein Banner, ob externe Inhalte (Instagram, TikTok) geladen werden dürfen. Deine Entscheidung wird ebenfalls lokal gespeichert und kann über „Cookie-Einstellungen“ im Fußbereich jederzeit geändert werden.</p>
+  <h3>4. Schriftarten</h3>
+  <p>Die Schriftarten werden lokal von diesem Server geladen. Es besteht keine Verbindung zu Google oder anderen Drittanbietern.</p>
+  <h3>5. Follower-Zähler</h3>
+  <p>Die Followerzahlen werden von meinem eigenen Server bei den Plattformen abgefragt und an deinen Browser ausgeliefert. Dabei werden keine Daten von dir an Instagram, TikTok, Facebook oder YouTube übertragen.</p>
+  <h3>6. Eingebettete Videos</h3>
+  <p>Videos von Instagram (Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland) und TikTok (TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, Irland) werden nur geladen, wenn du im Cookie-Banner „Alle akzeptieren“ wählst oder einzelne Videos per Klick auf „Abspielen“ startest. Erst dann wird eine Verbindung zum jeweiligen Anbieter hergestellt, der dabei u. a. deine IP-Adresse erhält und ggf. Cookies setzt; eine Übermittlung in Drittländer (z. B. USA, China) ist möglich. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG, die du jederzeit über „Cookie-Einstellungen“ mit Wirkung für die Zukunft widerrufen kannst. Selbst gehostete Videos werden direkt von diesem Server geladen.</p>
+  <h3>7. Kontakt per E-Mail</h3>
+  <p>Wenn du mir schreibst, verarbeite ich deine Angaben, um deine Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Mein E-Mail-Postfach wird von Google (Google Cloud EMEA Ltd., Dublin, Irland) als Auftragsverarbeiter betrieben. Die Daten werden gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <h3>8. Social-Media-Profile</h3>
+  <p>Für meine Profile auf Instagram und Facebook bin ich gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); für TikTok, YouTube, Douyin und Xiaohongshu gelten zusätzlich die Datenschutzhinweise der jeweiligen Plattform.</p>
+  <h3>9. Deine Rechte</h3>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Widerruf erteilter Einwilligungen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+  <p class="note">Stand: Dezember 2026</p>
+</div></section>
+
+<style>
+#ck{position:fixed;left:max(16px,2vw);right:max(16px,2vw);bottom:16px;z-index:40;max-width:620px;margin-inline:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#ck[hidden]{display:none}
+#ck h3{font-size:24px;margin:0 0 8px}#ck p{margin:0 0 14px;font-size:15px}
+#ck .row{display:flex;gap:10px;flex-wrap:wrap}#ck .row .btn{flex:1 1 180px;justify-content:center}
+#ck a{color:var(--acc);font-weight:700}
+</style>
+<div id="ck" role="dialog" aria-labelledby="ckT" hidden>
+  <h3 id="ckT" data-t="ckT"></h3>
+  <p><span data-t="ckP"></span> <a href="#datenschutz" data-t="privacy"></a></p>
+  <div class="row"><button class="btn" id="ckNo" data-t="ckNo"></button><button class="btn fill" id="ckYes" data-t="ckYes"></button></div>
+</div>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© 2026 Andreas Peller · Pelli</span>
+  <span style="display:flex;gap:20px"><a href="#impressum">Impressum</a><a href="#datenschutz" data-t="privacy"></a><a href="#contact" data-t="nContact"></a><a href="#" id="ckOpen" data-t="ckSet"></a></span>
+</div></footer>
+
+<script>
+{
+/* ---------- Daten (hier anpassen) ---------- */
+const STAMP = '2026-12-21';
+const LIVE_ENDPOINT = '';
+const VIEWS30 = {n:2415702, from:'2026-11-22', to:'2026-12-21'}; // Aufrufe IG + TikTok, letzte 30 Tage (0 = ausblenden) // z. B. '/api/followers.json' sobald der Server-Counter läuft
+const ACC = [
+  {id:'tt-de', p:'TikTok', h:'@derpelli', n:25900, url:'https://www.tiktok.com/@derpelli', mk:'de', topic:'fb', c:'#111'},
+  {id:'ig-de', p:'Instagram', h:'@derpelli', n:11245, url:'https://www.instagram.com/derpelli/', mk:'de', topic:'fb', c:'#d62976'},
+  {id:'ig-en', p:'Instagram', h:'@officialpelli', n:1088, url:'https://www.instagram.com/officialpelli/', mk:'int', topic:'fb', c:'#d62976'},
+  {id:'tt-en', p:'TikTok', h:'@officialpelli', n:1842, url:'https://www.tiktok.com/@officialpelli', mk:'int', topic:'fb', c:'#111'},
+  {id:'fb', p:'Facebook', h:'Pelli', n:16890, url:'https://www.facebook.com/p/Pelli-61590886612871/', mk:'int', topic:'fb', c:'#1877f2'},
+  {id:'yt', p:'YouTube', h:'@Pelli_gk1', n:2500, url:'https://www.youtube.com/@Pelli_gk1', mk:'int', topic:'fb', c:'#ff0000'},
+  {id:'cn', p:'Douyin · 小红书', h:'Pelli', n:18000, url:'', mk:'cn', topic:'fb', c:'#fe2c55', est:1},
+  {id:'f1', p:'Formel 1', h:'', n:0, url:'', mk:'f1', topic:'f1', c:'#e10600', soon:1}
+];
+const VIDS = [
+  {pf:'Instagram', id:'Dcs3jg_MS_R', url:'https://www.instagram.com/reel/Dcs3jg_MS_R/', emb:'https://www.instagram.com/reel/Dcs3jg_MS_R/embed/', key:'v1'},
+  {pf:'Instagram', id:'DclYJrwsNeH', url:'https://www.instagram.com/reel/DclYJrwsNeH/', emb:'https://www.instagram.com/reel/DclYJrwsNeH/embed/', key:'v2'},
+  {pf:'Instagram', id:'Dcjq6vVxRpL', url:'https://www.instagram.com/reel/Dcjq6vVxRpL/', emb:'https://www.instagram.com/reel/Dcjq6vVxRpL/embed/', key:'v3'},
+  {pf:'TikTok', id:'ZGd4fcXh3', url:'https://vm.tiktok.com/ZGd4fcXh3/', emb:'', key:'v4'},
+  {pf:'Garmin', soon:1, key:'v5'}
+];
+
+/* ---------- Texte ---------- */
+const T = {
+de:{gQ:'Was interessiert dich?',iFb:'Fußball',iFbS:'Torwart-Content, Challenges, Highlights',iF1:'Formel 1',iF1S:'News, Analysen, Talking Heads',iBoth:'Beides',iBothS:'Alles von Pelli',back:'← Sprache ändern',
+ nReach:'Reichweite',nHigh:'Highlights',nVid:'Videos',nBrand:'Für Marken',nContact:'Kontakt',
+ hKick:'Torwart · Content Creator · DE / EN / 中文',hLead:'Landesliga-Keeper aus Bayern mit Fußball-Content für Deutschland, die internationale Bühne und China. Matchday-Highlights, Live-Goalkeeper-Rating, Challenges – und bald Formel 1.',hCta:'Zusammenarbeiten',hCta2:'Videos ansehen',
+ tTotal:'Follower gesamt',tViews:'Aufrufe in 30 Tagen',rViews:'Aufrufe letzte 30 Tage (Instagram + TikTok)',tCh:'Kanäle',tLang:'Sprachen',photoSoon:'Foto folgt',
+ rTitle:'Reichweite',rAll:'Alle Kanäle gesamt',rSel:'In deiner Auswahl',grpDe:'Deutschland',grpInt:'International',grpCn:'China',grpF1:'Formel 1',
+ sub:{fb:'Deine Auswahl: Fußball',f1:'Deine Auswahl: Formel 1',both:'Deine Auswahl: Fußball & Formel 1'},
+ live:'Live',asof:'Stand',est:'ca., Stand Nov. 2026',soon:'Kanal in Vorbereitung',f1soon:'Eigener F1-Kanal startet bald: News, Analysen und emotionale Storys.',open:'Profil öffnen',
+ rNote:'Zahlen werden automatisch aktualisiert, sobald die Live-Anbindung aktiv ist.',
+ hlTitle:'Karriere-Highlights',
+ hl:[['2026','Coca-Cola × Bundesliga','Teil des Launch-Events von Coca-Cola und der Bundesliga.'],['2026','Garmin × Lennart Karl','Videodreh mit Garmin und Lennart Karl. Das Video erscheint in Kürze.'],['2026 – 2027','KEEPERsport Brand Ambassador','Langfristige Kooperation mit einem der größten Torwart-Shops Europas.']],
+ vTitle:'Videos',vSub:'Ein schneller Eindruck: so sieht mein Content aus.',play:'Abspielen',consent:'Beim Abspielen wird eine Verbindung zu {p} hergestellt.',watch:'Auf {p} ansehen ↗',v1:'Reel',v2:'Reel',v3:'Reel',v4:'TikTok',v5:'Garmin × Lennart Karl',soonV:'Video erscheint bald',
+ vNote:'',
+ bTitle:'Für Marken',bLead:'Authentischer Torwart-Content mit Reichweite in drei Märkten – Deutschland, international und China. Ich produziere selbst: Kamera, Schnitt, Motion Graphics.',
+ fmt:[['01','Matchday-Highlights','Eigene Spiele aus der Landesliga, mit Live-Goalkeeper-Rating.'],['02','Challenges & Tutorials','Mitmach-Formate wie „Erkennst du den Spieler?“.'],['03','Day in My Life','Training, Spieltag, Alltag eines Semi-Pro-Keepers.'],['04','China-Reichweite','Englischer Content mit chinesischen Untertiteln auf Douyin & Xiaohongshu.'],['05','Formel 1','Talking-Head-Analysen und News – in Vorbereitung.']],
+ gal:'Foto folgt',cTitle:"Let's work",cLead:'Kooperationen, Events, Produktionen – schreib mir einfach.',copy:'E-Mail kopieren',mlFb:'Fußball & allgemein',mlF1:'Formel 1',copied:'Kopiert ✓',chg:'DE · ',privacy:'Datenschutz',legalLang:'Rechtstexte nur auf Deutsch.',ckT:'Cookies & externe Inhalte',ckP:'Diese Seite nutzt nur technisch notwendige Speicherung (deine Sprachauswahl). Wenn du zustimmst, werden Videos von Instagram und TikTok direkt geladen – dabei können diese Anbieter Cookies setzen und Daten, auch in Drittländer, übertragen. Du kannst deine Wahl jederzeit ändern.',ckNo:'Nur notwendige',ckYes:'Alle akzeptieren',ckSet:'Cookie-Einstellungen'},
+en:{gQ:'What are you into?',iFb:'Football',iFbS:'Goalkeeper content, challenges, highlights',iF1:'Formula 1',iF1S:'News, analysis, talking heads',iBoth:'Both',iBothS:'Everything Pelli',back:'← Change language',
+ nReach:'Reach',nHigh:'Highlights',nVid:'Videos',nBrand:'For brands',nContact:'Contact',
+ hKick:'Goalkeeper · Content creator · DE / EN / 中文',hLead:'Semi-pro keeper from Bavaria, making football content for Germany, the world and China. Matchday highlights, live goalkeeper ratings, challenges – and Formula 1 coming soon.',hCta:'Work with me',hCta2:'Watch videos',
+ tTotal:'Total followers',tViews:'Views in 30 days',rViews:'Views, last 30 days (Instagram + TikTok)',tCh:'Channels',tLang:'Languages',photoSoon:'Photo coming',
+ rTitle:'Reach',rAll:'All channels',rSel:'In your selection',grpDe:'Germany',grpInt:'International',grpCn:'China',grpF1:'Formula 1',
+ sub:{fb:'Your pick: Football',f1:'Your pick: Formula 1',both:'Your pick: Football & Formula 1'},
+ live:'Live',asof:'As of',est:'approx., Nov 2026',soon:'Channel coming soon',f1soon:'A dedicated F1 channel is on the way: news, analysis and emotional stories.',open:'Open profile',
+ rNote:'Numbers update automatically once the live connection is active.',
+ hlTitle:'Career highlights',
+ hl:[['2026','Coca-Cola × Bundesliga','Part of the Coca-Cola and Bundesliga launch event.'],['2026','Garmin × Lennart Karl','Video shoot with Garmin and Lennart Karl. Release coming soon.'],['2026 – 2027','KEEPERsport Brand Ambassador','Long-term partnership with one of Europe’s biggest goalkeeper stores.']],
+ vTitle:'Videos',vSub:'A quick look at what my content is like.',play:'Play',consent:'Playing connects to {p}.',watch:'Watch on {p} ↗',v1:'Reel',v2:'Reel',v3:'Reel',v4:'TikTok',v5:'Garmin × Lennart Karl',soonV:'Video coming soon',
+ vNote:'',
+ bTitle:'For brands',bLead:'Authentic goalkeeper content reaching three markets – Germany, international and China. I produce everything myself: camera, editing, motion graphics.',
+ fmt:[['01','Matchday highlights','My own league matches, with a live goalkeeper rating.'],['02','Challenges & tutorials','Interactive formats like “Guess the player”.'],['03','Day in my life','Training, matchday and life as a semi-pro keeper.'],['04','Reach in China','English content with Chinese subtitles on Douyin & Xiaohongshu.'],['05','Formula 1','Talking-head analysis and news – in the works.']],
+ gal:'Photo coming',cTitle:"Let's work",cLead:'Partnerships, events, productions – just drop me a line.',copy:'Copy email',mlFb:'Football & general',mlF1:'Formula 1',copied:'Copied ✓',chg:'EN · ',privacy:'Privacy',legalLang:'Legal notice available in German only.',ckT:'Cookies & external content',ckP:'This site only uses strictly necessary storage (your language choice). If you agree, videos from Instagram and TikTok load directly – these providers may set cookies and transfer data, including to countries outside the EU. You can change your choice at any time.',ckNo:'Necessary only',ckYes:'Accept all',ckSet:'Cookie settings'},
+zh:{back:'← 更换语言',
+ nReach:'粉丝数据',nHigh:'亮点',nVid:'视频',nBrand:'品牌合作',nContact:'联系',
+ hKick:'守门员 · 内容创作者 · DE / EN / 中文',hLead:'来自德国巴伐利亚的半职业守门员，为德国、国际和中国观众制作足球内容：比赛集锦、实时守门员评分和足球挑战。',hCta:'合作联系',hCta2:'观看视频',
+ tTotal:'总粉丝数',tViews:'30天播放量',rViews:'近30天播放量（Instagram + TikTok）',tCh:'平台账号',tLang:'种语言',photoSoon:'照片即将上传',
+ rTitle:'粉丝数据',rAll:'全部平台合计',rSel:'当前显示',grpDe:'德国',grpInt:'国际',grpCn:'中国',grpF1:'F1',
+ sub:{fb:'足球内容'},
+ live:'实时',asof:'数据日期',est:'约数，2026年11月',soon:'即将上线',f1soon:'',open:'打开主页',
+ rNote:'接入实时数据后，数字将自动更新。',
+ hlTitle:'职业亮点',
+ hl:[['2026','可口可乐 × 德甲','参加可口可乐与德甲联赛的发布活动。'],['2026','佳明 × Lennart Karl','与佳明（Garmin）及德国球员 Lennart Karl 合作拍摄，视频即将发布。'],['2026 – 2027','KEEPERsport 品牌大使','与欧洲最大的守门员装备商店之一长期合作。']],
+ vTitle:'视频',vSub:'快速了解我的内容风格。',play:'播放',consent:'播放时将连接到 {p}。',watch:'在 {p} 观看 ↗',v1:'Reel',v2:'Reel',v3:'Reel',v4:'TikTok',v5:'佳明 × Lennart Karl',soonV:'视频即将发布',
+ vNote:'提示：Instagram 和 TikTok 在中国大陆无法访问。正式上线后，这里的视频将直接从本站播放。',
+ bTitle:'品牌合作',bLead:'真实的守门员内容，覆盖德国、国际与中国三大市场。拍摄、剪辑、动态图形均由我本人完成。',
+ fmt:[['01','比赛集锦','我所在联赛的真实比赛，配有实时守门员评分。'],['02','挑战与教学','例如“猜猜这是哪位球员？”等互动内容。'],['03','日常 Vlog','训练、比赛日和半职业守门员的日常生活。'],['04','中国平台','在抖音和小红书发布带中文字幕的英文内容。']],
+ gal:'照片即将上传',cTitle:'合作联系',cLead:'品牌合作、活动、内容制作，欢迎来信。',copy:'复制邮箱',copied:'已复制 ✓',chg:'中文 · ',privacy:'隐私政策',legalLang:'法律声明仅提供德语版本。',ckT:'Cookie 与外部内容',ckP:'本网站仅使用必要的本地存储（保存你的语言选择）。如果你同意，将直接加载 Instagram 和 TikTok 的视频，这些平台可能会设置 Cookie 并传输数据（包括传输到欧盟以外的国家）。你可以随时更改你的选择。',ckNo:'仅必要',ckYes:'全部接受',ckSet:'Cookie 设置'}
+};
+
+/* ---------- Zustand ---------- */
+let st={lang:null,int:null};
+try{st=JSON.parse(localStorage.getItem('pelli-pref'))||st}catch(e){}
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>n.toLocaleString(st.lang==='en'?'en-US':st.lang==='zh'?'zh-CN':'de-DE');
+let consent=null;try{consent=localStorage.getItem('pelli-consent')}catch(e){}
+const save=()=>{try{localStorage.setItem('pelli-pref',JSON.stringify(st))}catch(e){}};
+const t=k=>(T[st.lang]||T.de)[k]??T.de[k]??'';
+
+function countUp(el,to){
+  const from=+el.dataset.v||0;el.dataset.v=to;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmtN(to);return}
+  const t0=performance.now(),d=1200;
+  const step=now=>{const p=Math.min(1,(now-t0)/d),e=1-(1-p)**3;el.textContent=fmtN(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+function visible(){
+  const L=st.lang,I=st.int;
+  let order = L==='zh'?['cn','int']:L==='en'?['int','de','cn']:['de','int','cn'];
+  if(L!=='zh'){ if(I==='f1') order=['f1']; else if(I==='both') order=[...order,'f1']; }
+  return order;
+}
+
+function render(){
+  const L=st.lang;
+  document.documentElement.lang=L==='zh'?'zh-CN':L;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  $('#chg').textContent=t('chg')+(L==='zh'?'足球':({fb:t('iFb'),f1:t('iF1'),both:t('iBoth')})[st.int]||'');
+  $('#rSub').textContent=L==='zh'?t('sub').fb:t('sub')[st.int]||'';
+  const real=ACC.filter(a=>!a.soon), total=real.reduce((s,a)=>s+a.n,0);
+  countUp($('#tTotal'),total);countUp($('#cTotal'),total);
+  $('#tCh').textContent=real.length;
+  const hv=VIEWS30.n>0;$('#tV').hidden=!hv;$('#rV').hidden=!hv;
+  if(hv){countUp($('#tViews'),VIEWS30.n);countUp($('#cViews'),VIEWS30.n);
+    const df=d=>new Date(d+'T12:00').toLocaleDateString(L==='en'?'en-GB':L==='zh'?'zh-CN':'de-DE',{day:'numeric',month:'short'});
+    $('#vRange').textContent=VIEWS30.from&&VIEWS30.to?df(VIEWS30.from)+' – '+df(VIEWS30.to):''}
+  const gmap={de:'grpDe',int:'grpInt',cn:'grpCn',f1:'grpF1'};
+  let sel=0,html='';
+  for(const g of visible()){
+    const list=ACC.filter(a=>a.mk===g);
+    if(!list.length)continue;
+    html+=`<div class="grp">${esc(t(gmap[g]))}</div>`;
+    for(const a of list){
+      if(a.soon){html+=`<div class="acc soon"><span class="pf"><i style="background:${a.c}">F1</i>${esc(t('grpF1'))}</span><span class="h">${esc(t('soon'))}</span><span class="tag">${esc(t('f1soon'))}</span></div>`;continue}
+      sel+=a.n;
+      const tag=a.est?t('est'):'';
+      const inner=`<span class="pf"><i style="background:${a.c}">${esc(a.p[0])}</i>${esc(a.p)}</span><span class="big" data-id="${a.id}">0</span><span class="h">${esc(a.h)}</span>${tag?`<span class="tag">${esc(tag)}</span>`:''}`;
+      html+=a.url&&L!=='zh'?`<a class="acc" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.p+' '+a.h+' – '+t('open'))}">${inner}</a>`:`<div class="acc">${inner}</div>`;
+    }
+  }
+  $('#accs').innerHTML=html;
+  document.querySelectorAll('#accs [data-id]').forEach(el=>countUp(el,ACC.find(a=>a.id===el.dataset.id).n));
+  countUp($('#cSel'),sel);
+  $('#stamp').textContent=live?t('live'):`${t('asof')} ${new Date(STAMP+'T12:00').toLocaleDateString(L==='en'?'en-GB':L==='zh'?'zh-CN':'de-DE',{day:'numeric',month:'long',year:'numeric'})}`;
+  $('#dot').classList.toggle('live',live);
+  $('#rNote').textContent=live?'':t('rNote');
+  $('#hls').innerHTML=t('hl').map(h=>`<article class="hlc"><div class="yr">${esc(h[0])}</div><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p></article>`).join('');
+  $('#fmt').innerHTML=t('fmt').map(f=>`<li><span class="ic">${esc(f[0])}</span><div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div></li>`).join('');
+  $('#gal').innerHTML=Array.from({length:6},()=>`<div>${esc(t('gal'))}</div>`).join('');
+  $('#vNote').textContent=t('vNote');
+  setTimeout(()=>{if(consent==='all')VIDS.forEach((v,i)=>{if(v.emb)loadVid(i)})});
+  const f1=L!=='zh'&&(st.int==='f1'||st.int==='both');
+  $('#f1mail').hidden=!f1;
+  $('#mlFb').textContent=f1?t('mlFb'):'';
+  $('#vids').innerHTML=VIDS.map((v,i)=>v.soon
+    ?`<article class="vid soon"><div class="vframe"><div><div class="play" style="background:#444" aria-hidden="true">⏳</div><b>${esc(t('soonV'))}</b></div></div><div class="vmeta"><b>${esc(t(v.key))}</b></div></article>`
+    :`<article class="vid"><div class="vframe" id="vf${i}"><div><button class="play" data-v="${i}" aria-label="${esc(t('play'))}"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></button><small>${esc(t('consent').replace('{p}',v.pf))}</small></div></div><div class="vmeta"><b>${esc(v.pf)} · ${esc(t(v.key))}</b><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(t('watch').replace('{p}',v.pf))}</a></div></article>`).join('');
+}
+
+/* Zwei-Klick-Video */
+function loadVid(i){const v=VIDS[i],box=$('#vf'+i);if(!box||!v.emb||box.querySelector('iframe'))return;
+  box.innerHTML=`<iframe src="${esc(v.emb)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="${esc(v.pf)} Video"></iframe>`}
+$('#vids').addEventListener('click',e=>{
+  const b=e.target.closest('[data-v]');if(!b)return;
+  const v=VIDS[+b.dataset.v];
+  if(!v.emb){window.open(v.url,'_blank','noopener');return}
+  loadVid(+b.dataset.v);
+});
+
+/* Cookie-Banner */
+const ck=$('#ck');
+function setConsent(c){consent=c;try{localStorage.setItem('pelli-consent',c)}catch(e){}ck.hidden=true;render()}
+$('#ckYes').addEventListener('click',()=>setConsent('all'));
+$('#ckNo').addEventListener('click',()=>setConsent('necessary'));
+$('#ckOpen').addEventListener('click',e=>{e.preventDefault();ck.hidden=false;$('#ckNo').focus()});
+
+/* Gate */
+const gate=$('#gate');
+function openGate(step){gate.hidden=false;$('#step1').hidden=step!==1;$('#step2').hidden=step!==2;render();(gate.querySelector(step===1?'#step1 .choice':'#step2 .choice')||gate).focus()}
+gate.addEventListener('click',e=>{
+  const l=e.target.closest('[data-lang]'),i=e.target.closest('[data-int]');
+  if(l){st.lang=l.dataset.lang;if(st.lang==='zh'){st.int='fb';save();gate.hidden=true;render();askConsent()}else openGate(2)}
+  if(i){st.int=i.dataset.int;save();gate.hidden=true;render();$('#reach').scrollIntoView();askConsent()}
+  if(e.target.id==='gBack')openGate(1);
+});
+$('#chg').addEventListener('click',()=>openGate(1));
+
+/* Kopieren */
+$('#contact').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=t('copied')}catch(err){}});
+
+/* Live-Zahlen (aktiv, sobald LIVE_ENDPOINT gesetzt ist) */
+let live=false;
+async function pull(){
+  if(!LIVE_ENDPOINT)return;
+  try{const r=await fetch(LIVE_ENDPOINT,{cache:'no-store'});const d=await r.json();
+    for(const a of ACC){const n=Number(d[a.id]);if(Number.isFinite(n)&&n>0)a.n=n}
+    live=true;render();
+  }catch(e){live=false}
+}
+
+function askConsent(){if(!consent)ck.hidden=false}
+if(st.lang&&(st.int||st.lang==='zh')){gate.hidden=true;render();askConsent()}else openGate(1);
+pull();setInterval(pull,60000);
+}
+</script>
+</body>
+</html>
