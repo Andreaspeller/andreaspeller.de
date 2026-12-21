@@ -253,8 +253,7 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
 <section class="band" id="impressum"><div class="wrap legal">
   <h2>Impressum</h2>
   <p class="note" data-t="legalLang"></p>
-  <p class="warn">Entwurf – offen ist nur noch der Hosting-Anbieter in der Datenschutzerklärung. Bitte vor dem Livegang prüfen lassen.</p>
-  <h3>Angaben gemäß § 5 DDG</h3>
+    <h3>Angaben gemäß § 5 DDG</h3>
   <p>Andreas Peller<br>„Pelli“ – Content Creation & Social Media<br>Bäckerstr. 19<br>84577 Tüßling<br>Deutschland</p>
   <h3>Kontakt</h3>
   <p>E-Mail: pelli@andreaspeller.de<br>Telefon: +49 159 01987959</p>
@@ -277,13 +276,13 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
   <h3>1. Verantwortlicher</h3>
   <p>Andreas Peller, Anschrift siehe Impressum, E-Mail: pelli@andreaspeller.de</p>
   <h3>2. Hosting und Server-Logfiles</h3>
-  <p>Diese Website wird bei <span class="blank">Name und Sitz des Hosters</span> gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser- und Systeminfos). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Die Logfiles werden nach <span class="blank">7</span> Tagen gelöscht. Mit dem Hoster besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</p>
+  <p>Diese Website wird über GitHub Pages gehostet, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten (insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Browser- und Systeminformationen), um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Dabei kann eine Übermittlung in die USA stattfinden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
   <h3>3. Cookies, Einwilligung und kein Tracking</h3>
   <p>Diese Seite setzt keine Tracking- oder Werbe-Cookies und nutzt keine Analyse-Tools. Deine Sprach- und Interessenauswahl wird nur lokal in deinem Browser gespeichert (localStorage), damit du sie nicht bei jedem Besuch neu treffen musst. Das ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst den Eintrag jederzeit in deinem Browser löschen. Beim ersten Besuch fragt dich ein Banner, ob externe Inhalte (Instagram, TikTok) geladen werden dürfen. Deine Entscheidung wird ebenfalls lokal gespeichert und kann über „Cookie-Einstellungen“ im Fußbereich jederzeit geändert werden.</p>
   <h3>4. Schriftarten</h3>
   <p>Die Schriftarten werden lokal von diesem Server geladen. Es besteht keine Verbindung zu Google oder anderen Drittanbietern.</p>
   <h3>5. Follower-Zähler</h3>
-  <p>Die Followerzahlen werden von meinem eigenen Server bei den Plattformen abgefragt und an deinen Browser ausgeliefert. Dabei werden keine Daten von dir an Instagram, TikTok, Facebook oder YouTube übertragen.</p>
+  <p>Die Follower- und Aufrufzahlen werden einmal täglich erfasst und als Datei auf dieser Website gespeichert. Dabei werden keine Daten von dir an Instagram, TikTok, Facebook oder YouTube übertragen.</p>
   <h3>6. Eingebettete Videos</h3>
   <p>Videos von Instagram (Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland) und TikTok (TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, Irland) werden nur geladen, wenn du im Cookie-Banner „Alle akzeptieren“ wählst oder einzelne Videos per Klick auf „Abspielen“ startest. Erst dann wird eine Verbindung zum jeweiligen Anbieter hergestellt, der dabei u. a. deine IP-Adresse erhält und ggf. Cookies setzt; eine Übermittlung in Drittländer (z. B. USA, China) ist möglich. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG, die du jederzeit über „Cookie-Einstellungen“ mit Wirkung für die Zukunft widerrufen kannst. Selbst gehostete Videos werden direkt von diesem Server geladen.</p>
   <h3>7. Kontakt per E-Mail</h3>
@@ -316,9 +315,9 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
 <script>
 {
 /* ---------- Daten (hier anpassen) ---------- */
-const STAMP = '2026-12-21';
+let STAMP = '2026-12-21';
 const LIVE_ENDPOINT = '';
-const VIEWS30 = {n:2415702, from:'2026-11-22', to:'2026-12-21'}; // Aufrufe IG + TikTok, letzte 30 Tage (0 = ausblenden) // z. B. '/api/followers.json' sobald der Server-Counter läuft
+let VIEWS30 = {n:2415702, from:'2026-11-22', to:'2026-12-21'}; // Aufrufe IG + TikTok, letzte 30 Tage (0 = ausblenden) // z. B. '/api/followers.json' sobald der Server-Counter läuft
 const ACC = [
   {id:'tt-de', p:'TikTok', h:'@derpelli', n:25900, url:'https://www.tiktok.com/@derpelli', mk:'de', topic:'fb', c:'#111'},
   {id:'ig-de', p:'Instagram', h:'@derpelli', n:11245, url:'https://www.instagram.com/derpelli/', mk:'de', topic:'fb', c:'#d62976'},
@@ -499,6 +498,8 @@ async function pull(){
 
 function askConsent(){if(!consent)ck.hidden=false}
 if(st.lang&&(st.int||st.lang==='zh')){gate.hidden=true;render();askConsent()}else openGate(1);
+/* Tageszahlen aus stats.json (wird täglich aktualisiert) */
+fetch('stats.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;for(const a of ACC){const n=Number((d.followers||{})[a.id]);if(Number.isFinite(n)&&n>0)a.n=n}if(d.stamp)STAMP=d.stamp;if(d.views30&&d.views30.n>0)VIEWS30=d.views30;render()}).catch(()=>{});
 pull();setInterval(pull,60000);
 }
 </script>
