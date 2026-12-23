@@ -61,7 +61,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
       <p id="gTitle">Sprache wählen · Choose your language · 选择语言</p>
       <div class="choices">
         <button class="choice" data-lang="de"><b>Deutsch</b><small>Fußball & Formel 1</small></button>
-        <button class="choice" data-lang="en"><b>English</b><small>Football & Formula 1</small></button>
+        <button class="choice" data-lang="en"><b>English</b><small>Football</small></button>
         <button class="choice" data-lang="zh"><b>中文</b><small>足球内容</small></button>
       </div>
     </div>
@@ -305,7 +305,7 @@ footer a{color:#fff;text-decoration:none;padding:10px 0;display:inline-block}
   <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
   <p>Andreas Peller, Anschrift wie oben</p>
   <h3>Geltungsbereich</h3>
-  <p>Dieses Impressum gilt auch für meine Social-Media-Profile: Instagram (@pelli_gk, @officialpelli), TikTok (@pelli_gk, @officialpelli), Facebook (Pelli), YouTube (Pelli_gk1) sowie Douyin und Xiaohongshu (Pelli).</p>
+  <p>Dieses Impressum gilt auch für meine Social-Media-Profile: Instagram (@pelli_gk, @officialpelli, @f1.pelli), TikTok (@pelli_gk, @officialpelli, @f1pelli), Facebook (Pelli), YouTube (Pelli_gk1) sowie Douyin und Xiaohongshu (Pelli).</p>
   <h3>Verbraucherstreitbeilegung</h3>
   <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h3>Haftung für Inhalte und Links</h3>
@@ -375,7 +375,8 @@ const ACC = [
   {id:'fb', p:'Facebook', h:'Pelli', n:16890, url:'https://www.facebook.com/p/Pelli-61590886612871/', mk:'int', topic:'fb', c:'#1877f2'},
   {id:'yt', p:'YouTube', h:'@Pelli_gk1', n:2500, url:'https://www.youtube.com/@Pelli_gk1', mk:'int', topic:'fb', c:'#ff0000'},
   {id:'cn', p:'Douyin · 小红书', h:'Pelli', n:23000, url:'', mk:'cn', topic:'fb', c:'#fe2c55', est:1},
-  {id:'f1', p:'Formel 1', h:'', n:0, url:'', mk:'f1', topic:'f1', c:'#e10600', soon:1}
+  {id:'ig-f1', p:'Instagram', h:'@f1.pelli', n:32, url:'https://www.instagram.com/f1.pelli/', mk:'f1', topic:'f1', c:'#d62976'},
+  {id:'tt-f1', p:'TikTok', h:'@f1pelli', n:15, url:'https://www.tiktok.com/@f1pelli', mk:'f1', topic:'f1', c:'#111'}
 ];
 const VIDS = [
   {pf:'Instagram', id:'Dcs3jg_MS_R', url:'https://www.instagram.com/reel/Dcs3jg_MS_R/', emb:'https://www.instagram.com/reel/Dcs3jg_MS_R/embed/', key:'v1'},
@@ -391,7 +392,7 @@ const LOGO = {Instagram:'instagram.svg', TikTok:'tiktok.svg', Facebook:'facebook
 const T = {
 de:{gQ:'Was interessiert dich?',iFb:'Fußball',iFbS:'Torwart-Content, Challenges, Highlights',iF1:'Formel 1',iF1S:'News, Analysen, Talking Heads',iBoth:'Beides',iBothS:'Alles von Pelli',back:'← Sprache ändern',
  nReach:'Reichweite',nHigh:'Highlights',nVid:'Videos',nBrand:'Für Marken',nContact:'Kontakt',lbT:'Alle meine Kanäle',shootCap:'Fotoshooting für KEEPERsport · Fotos: Quirin Eder (QE-Fotografie)',galAlt:'Pelli beim Fotoshooting für KEEPERsport',
- hKick:'Torwart · Content Creator · DE / EN / 中文',hLead:'Landesliga-Keeper aus Bayern mit Fußball-Content für Deutschland, die internationale Bühne und China. Matchday-Highlights, Live-Goalkeeper-Rating, Challenges – und bald Formel 1.',hCta:'Zusammenarbeiten',hCta2:'Videos ansehen',
+ hKick:'Torwart · Content Creator · DE / EN / 中文',hLead:'Landesliga-Keeper aus Bayern mit Fußball-Content für Deutschland, die internationale Bühne und China. Matchday-Highlights, Live-Goalkeeper-Rating, Challenges – und jetzt auch Formel 1.',hCta:'Zusammenarbeiten',hCta2:'Videos ansehen',
  tTotal:'Follower gesamt',tViews:'Aufrufe in 30 Tagen',rViews:'Aufrufe letzte 30 Tage (Instagram + TikTok)',tCh:'Kanäle',tLang:'Sprachen',photoSoon:'Foto folgt',
  rTitle:'Reichweite',rAll:'Alle Kanäle gesamt',rSel:'In deiner Auswahl',grpDe:'Deutschland',grpInt:'International',grpCn:'China',grpF1:'Formel 1',
  sub:{fb:'Deine Auswahl: Fußball',f1:'Deine Auswahl: Formel 1',both:'Deine Auswahl: Fußball & Formel 1'},
@@ -402,11 +403,11 @@ de:{gQ:'Was interessiert dich?',iFb:'Fußball',iFbS:'Torwart-Content, Challenges
  vTitle:'Videos',vSub:'Ein schneller Eindruck: so sieht mein Content aus.',play:'Abspielen',consent:'Beim Abspielen wird eine Verbindung zu {p} hergestellt.',watch:'Auf {p} ansehen ↗',v1:'Reel',v2:'Reel',v3:'Reel',v4:'TikTok',v5:'Garmin × Lennart Karl',soonV:'Video erscheint bald',
  vNote:'',
  bTitle:'Für Marken',bLead:'Authentischer Torwart-Content mit Reichweite in drei Märkten – Deutschland, international und China. Ich produziere selbst: Kamera, Schnitt, Motion Graphics.',
- fmt:[['01','Matchday-Highlights','Eigene Spiele aus der Landesliga, mit Live-Goalkeeper-Rating.'],['02','Challenges & Tutorials','Mitmach-Formate wie „Erkennst du den Spieler?“.'],['03','Day in My Life','Training, Spieltag, Alltag eines Semi-Pro-Keepers.'],['04','China-Reichweite','Englischer Content mit chinesischen Untertiteln auf Douyin & Xiaohongshu.'],['05','Formel 1','Talking-Head-Analysen und News – in Vorbereitung.']],
+ fmt:[['01','Matchday-Highlights','Eigene Spiele aus der Landesliga, mit Live-Goalkeeper-Rating.'],['02','Challenges & Tutorials','Mitmach-Formate wie „Erkennst du den Spieler?“.'],['03','Day in My Life','Training, Spieltag, Alltag eines Semi-Pro-Keepers.'],['04','China-Reichweite','Englischer Content mit chinesischen Untertiteln auf Douyin & Xiaohongshu.'],['05','Formel 1','Talking-Head-Analysen und News auf Instagram (@f1.pelli) und TikTok (@f1pelli).']],
  gal:'Foto folgt',cTitle:"Let's work",cLead:'Kooperationen, Events, Produktionen – schreib mir einfach.',copy:'E-Mail kopieren',mlFb:'Fußball & allgemein',mlF1:'Formel 1',copied:'Kopiert ✓',chg:'DE · ',privacy:'Datenschutz',legalLang:'Rechtstexte nur auf Deutsch.',ckT:'Cookies & externe Inhalte',ckP:'Diese Seite nutzt nur technisch notwendige Speicherung (deine Sprachauswahl). Wenn du zustimmst, werden Videos von Instagram und TikTok direkt geladen – dabei können diese Anbieter Cookies setzen und Daten, auch in Drittländer, übertragen. Du kannst deine Wahl jederzeit ändern.',ckNo:'Nur notwendige',ckYes:'Alle akzeptieren',ckSet:'Cookie-Einstellungen'},
 en:{gQ:'What are you into?',iFb:'Football',iFbS:'Goalkeeper content, challenges, highlights',iF1:'Formula 1',iF1S:'News, analysis, talking heads',iBoth:'Both',iBothS:'Everything Pelli',back:'← Change language',
  nReach:'Reach',nHigh:'Highlights',nVid:'Videos',nBrand:'For brands',nContact:'Contact',lbT:'All my channels',shootCap:'Photo shoot for KEEPERsport · Photos: Quirin Eder (QE-Fotografie)',galAlt:'Pelli at a photo shoot for KEEPERsport',
- hKick:'Goalkeeper · Content creator · DE / EN / 中文',hLead:'Semi-pro keeper from Bavaria, making football content for Germany, the world and China. Matchday highlights, live goalkeeper ratings, challenges – and Formula 1 coming soon.',hCta:'Work with me',hCta2:'Watch videos',
+ hKick:'Goalkeeper · Content creator · DE / EN / 中文',hLead:'Semi-pro keeper from Bavaria, making football content for Germany, the world and China. Matchday highlights, live goalkeeper ratings and challenges.',hCta:'Work with me',hCta2:'Watch videos',
  tTotal:'Total followers',tViews:'Views in 30 days',rViews:'Views, last 30 days (Instagram + TikTok)',tCh:'Channels',tLang:'Languages',photoSoon:'Photo coming',
  rTitle:'Reach',rAll:'All channels',rSel:'In your selection',grpDe:'Germany',grpInt:'International',grpCn:'China',grpF1:'Formula 1',
  sub:{fb:'Your pick: Football',f1:'Your pick: Formula 1',both:'Your pick: Football & Formula 1'},
@@ -417,7 +418,7 @@ en:{gQ:'What are you into?',iFb:'Football',iFbS:'Goalkeeper content, challenges,
  vTitle:'Videos',vSub:'A quick look at what my content is like.',play:'Play',consent:'Playing connects to {p}.',watch:'Watch on {p} ↗',v1:'Reel',v2:'Reel',v3:'Reel',v4:'TikTok',v5:'Garmin × Lennart Karl',soonV:'Video coming soon',
  vNote:'',
  bTitle:'For brands',bLead:'Authentic goalkeeper content reaching three markets – Germany, international and China. I produce everything myself: camera, editing, motion graphics.',
- fmt:[['01','Matchday highlights','My own league matches, with a live goalkeeper rating.'],['02','Challenges & tutorials','Interactive formats like “Guess the player”.'],['03','Day in my life','Training, matchday and life as a semi-pro keeper.'],['04','Reach in China','English content with Chinese subtitles on Douyin & Xiaohongshu.'],['05','Formula 1','Talking-head analysis and news – in the works.']],
+ fmt:[['01','Matchday highlights','My own league matches, with a live goalkeeper rating.'],['02','Challenges & tutorials','Interactive formats like “Guess the player”.'],['03','Day in my life','Training, matchday and life as a semi-pro keeper.'],['04','Reach in China','English content with Chinese subtitles on Douyin & Xiaohongshu.']],
  gal:'Photo coming',cTitle:"Let's work",cLead:'Partnerships, events, productions – just drop me a line.',copy:'Copy email',mlFb:'Football & general',mlF1:'Formula 1',copied:'Copied ✓',chg:'EN · ',privacy:'Privacy',legalLang:'Legal notice available in German only.',ckT:'Cookies & external content',ckP:'This site only uses strictly necessary storage (your language choice). If you agree, videos from Instagram and TikTok load directly – these providers may set cookies and transfer data, including to countries outside the EU. You can change your choice at any time.',ckNo:'Necessary only',ckYes:'Accept all',ckSet:'Cookie settings'},
 zh:{back:'← 更换语言',
  nReach:'粉丝数据',nHigh:'亮点',nVid:'视频',nBrand:'品牌合作',nContact:'联系',lbT:'我的所有账号',shootCap:'为 KEEPERsport 拍摄的写真 · 摄影：Quirin Eder (QE-Fotografie)',galAlt:'Pelli 与 KEEPERsport 的写真拍摄',
@@ -456,7 +457,7 @@ function countUp(el,to){
 function visible(){
   const L=st.lang,I=st.int;
   let order = L==='zh'?['cn','int']:L==='en'?['int','de','cn']:['de','int','cn'];
-  if(L!=='zh'){ if(I==='f1') order=['f1']; else if(I==='both') order=[...order,'f1']; }
+  if(L==='de'){ if(I==='f1') order=['f1']; else if(I==='both') order=[...order,'f1']; }
   return order;
 }
 
@@ -467,8 +468,8 @@ function render(){
   const LORD=['Instagram','TikTok','Facebook','YouTube'];
   const lh=LORD.map(p=>{const l=ACC.filter(a=>a.p===p&&a.url);if(!l.length)return'';return `<div class="lrow"><span class="lp"><img src="${LOGO[p]}" alt="" width="32" height="32">${esc(p)}</span><span class="la">${l.map(a=>`<a class="lk" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(p+' '+a.h)}">${esc(a.h)}</a>`).join('')}</span></div>`}).join('');
   document.querySelectorAll('[data-links]').forEach(el=>{el.innerHTML=lh});
-  $('#chg').textContent=t('chg')+(L==='zh'?'足球':({fb:t('iFb'),f1:t('iF1'),both:t('iBoth')})[st.int]||'');
-  $('#rSub').textContent=L==='zh'?t('sub').fb:t('sub')[st.int]||'';
+  $('#chg').textContent=t('chg')+(L==='zh'?'足球':L==='en'?t('iFb'):({fb:t('iFb'),f1:t('iF1'),both:t('iBoth')})[st.int]||'');
+  $('#rSub').textContent=L==='de'?t('sub')[st.int]||'':t('sub').fb;
   const real=ACC.filter(a=>!a.soon), total=real.reduce((s,a)=>s+a.n,0);
   countUp($('#tTotal'),total);countUp($('#cTotal'),total);
   $('#tCh').textContent=real.length;
@@ -502,7 +503,7 @@ function render(){
   $('#gal').innerHTML=PICS.map(([f,pos])=>`<img src="foto-${f}.webp" alt="${esc(t('galAlt'))}" loading="lazy" width="640" height="960" style="object-position:${pos}">`).join('');
   $('#vNote').textContent=t('vNote');
   setTimeout(()=>{if(consent==='all')VIDS.forEach((v,i)=>{if(v.emb)loadVid(i)})});
-  const f1=L!=='zh'&&(st.int==='f1'||st.int==='both');
+  const f1=L==='de'&&(st.int==='f1'||st.int==='both');
   $('#f1mail').hidden=!f1;
   $('#mlFb').textContent=f1?t('mlFb'):'';
   $('#vids').innerHTML=VIDS.map((v,i)=>v.soon
@@ -533,7 +534,7 @@ function openGate(step){gate.hidden=false;$('#step1').hidden=step!==1;$('#step2'
 gate.addEventListener('click',e=>{
   const l=e.target.closest('[data-lang]'),i=e.target.closest('[data-int]'),lg=e.target.closest('[data-legal]');
   if(lg){if(!st.lang){st.lang='de';st.int='fb'}gate.hidden=true;render();askConsent();return}
-  if(l){st.lang=l.dataset.lang;if(st.lang==='zh'){st.int='fb';save();gate.hidden=true;render();askConsent()}else openGate(2)}
+  if(l){st.lang=l.dataset.lang;if(st.lang==='zh'||st.lang==='en'){st.int='fb';save();gate.hidden=true;render();askConsent()}else openGate(2)}
   if(i){st.int=i.dataset.int;save();gate.hidden=true;render();$('#reach').scrollIntoView();askConsent()}
   if(e.target.id==='gBack')openGate(1);
 });
